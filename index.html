@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CashClarity — Know Your Cashback Before You Pay</title>
+  <meta name="description" content="Decode confusing cashback offers in seconds. Know exactly how much you'll earn, if you're eligible, and when you'll receive it — before you pay." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">₹</div>
+      <span class="brand-name">CashClarity</span>
+      <span class="brand-tag">Beta</span>
+    </div>
+    <div class="nav-links">
+      <a href="#decoder" class="nav-link">Decoder</a>
+      <a href="#calculator" class="nav-link">Calculator</a>
+      <a href="#compare" class="nav-link">Compare</a>
+      <a href="#tracker" class="nav-link">Tracker</a>
+    </div>
+    <button class="nav-cta" id="nav-cta-btn">Try Now Free</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Trusted by 50,000+ smart shoppers
+    </div>
+    <h1 class="hero-title">
+      Stop Getting Fooled by<br />
+      <span class="gradient-text">"Up To ₹100 Cashback"</span>
+    </h1>
+    <p class="hero-subtitle">
+      Decode any cashback offer in seconds. Know your <strong>exact earnings</strong>, <strong>eligibility</strong>, and <strong>credit timeline</strong> — before you tap Pay.
+    </p>
+
+    <div class="hero-scores">
+      <div class="score-card">
+        <div class="score-value">8<span>/10</span></div>
+        <div class="score-label">Severity Score</div>
+      </div>
+      <div class="score-divider"></div>
+      <div class="score-card">
+        <div class="score-value">81<span>.2</span></div>
+        <div class="score-label">ITCH Score</div>
+      </div>
+      <div class="score-divider"></div>
+      <div class="score-card">
+        <div class="score-value">80M+</div>
+        <div class="score-label">Affected Users</div>
+      </div>
+    </div>
+
+    <div class="hero-input-wrap">
+      <div class="quick-decode-box">
+        <div class="decode-label">🔍 Quick Decode — Paste any cashback offer</div>
+        <div class="decode-input-row">
+          <input
+            type="text"
+            id="hero-offer-input"
+            class="decode-input"
+            placeholder='e.g. "10% cashback up to ₹100 on orders above ₹500"'
+            maxlength="200"
+          />
+          <button class="decode-btn" id="hero-decode-btn">
+            <span>Decode</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="decode-result" id="hero-decode-result"></div>
+      </div>
+    </div>
+
+    <div class="hero-trust">
+      <div class="trust-item">✅ No signup required</div>
+      <div class="trust-item">⚡ Instant results</div>
+      <div class="trust-item">🔒 100% free</div>
+    </div>
+  </section>
+
+  <!-- Stats Banner -->
+  <section class="stats-banner">
+    <div class="stat-item">
+      <div class="stat-num">₹2,340 Cr</div>
+      <div class="stat-desc">Cashback lost annually to hidden conditions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">67%</div>
+      <div class="stat-desc">Users don't read full cashback T&Cs</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">43%</div>
+      <div class="stat-desc">Eligible users still don't get cashback</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4.1x</div>
+      <div class="stat-desc">More complaints from cashback offers</div>
+    </div>
+  </section>
+
+  <!-- Offer Decoder Section -->
+  <section class="section" id="decoder">
+    <div class="section-header">
+      <div class="section-tag">🔬 Offer Decoder</div>
+      <h2 class="section-title">Understand Every Hidden Condition</h2>
+      <p class="section-desc">Paste any cashback offer text and our AI-powered decoder reveals all hidden terms, flags risks, and shows your real reward.</p>
+    </div>
+
+    <div class="decoder-container">
+      <div class="decoder-left">
+        <div class="decoder-input-section">
+          <label class="input-label">Cashback Offer Text</label>
+          <textarea
+            id="full-offer-text"
+            class="offer-textarea"
+            placeholder="Paste the full offer text here...
+
+Examples:
+• 10% cashback up to ₹100 on UPI payments above ₹500 using HDFC credit card, valid for new users only, cashback credited within 30 days
+
+• Flat ₹50 cashback on first 3 transactions of ₹200+ at Zomato, Swiggy, or BigBasket via PhonePe wallet, expires midnight tonight"
+            rows="6"
+          ></textarea>
+
+          <div class="offer-selects">
+            <div class="select-group">
+              <label class="input-label">Payment App</label>
+              <select id="payment-app-select" class="styled-select">
+                <option value="">Select app...</option>
+                <option value="gpay">Google Pay</option>
+                <option value="phonepe">PhonePe</option>
+                <option value="paytm">Paytm</option>
+                <option value="amazonpay">Amazon Pay</option>
+                <option value="cred">CRED</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="select-group">
+              <label class="input-label">Your Bank / Card</label>
+              <select id="bank-select" class="styled-select">
+                <option value="">Select bank...</option>
+                <option value="hdfc">HDFC Bank</option>
+                <option value="sbi">SBI</option>
+                <option value="icici">ICICI Bank</option>
+                <option value="axis">Axis Bank</option>
+                <option value="kotak">Kotak Mahindra</option>
+                <option value="yes">Yes Bank</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="full-decode-btn" id="full-decode-btn">
+            <span class="btn-icon">🧠</span>
+            Analyze Offer Completely
+          </button>
+        </div>
+      </div>
+
+      <div class="decoder-right">
+        <div class="result-panel" id="full-result-panel">
+          <div class="result-placeholder">
+            <div class="placeholder-icon">🔍</div>
+            <p>Paste an offer text and click "Analyze" to see the full breakdown</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sample Offers -->
+    <div class="sample-offers">
+      <div class="sample-label">Try a sample offer:</div>
+      <div class="sample-chips">
+        <button class="chip" data-offer="10% cashback up to ₹100 on transactions above ₹500 using HDFC credit card at select merchants, valid for first 3 transactions only. Cashback credited within 30 working days." data-app="gpay" data-bank="hdfc">Google Pay HDFC Offer</button>
+        <button class="chip" data-offer="Flat ₹75 cashback on PhonePe wallet payments of ₹200 or more at Swiggy, Zomato, or BigBasket. Valid once per user per month. Offer not applicable on PhonePe UPI." data-app="phonepe" data-bank="">PhonePe Food Offer</button>
+        <button class="chip" data-offer="15% cashback up to ₹200 on your first CRED pay transaction at any merchant. Applicable on CRED coins redemption of minimum 500 coins." data-app="cred" data-bank="">CRED First-Time Offer</button>
+        <button class="chip" data-offer="₹50 cashback on bill payments above ₹1000 via Paytm. Valid for SBI debit card users only. Offer valid till stocks last." data-app="paytm" data-bank="sbi">Paytm Bill Pay Offer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cashback Calculator Section -->
+  <section class="section section-alt" id="calculator">
+    <div class="section-header">
+      <div class="section-tag">🧮 Cashback Calculator</div>
+      <h2 class="section-title">Calculate Your Exact Cashback</h2>
+      <p class="section-desc">Enter your transaction details and instantly see your real cashback — no surprises.</p>
+    </div>
+
+    <div class="calculator-container">
+      <div class="calc-form">
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="input-label">Transaction Amount (₹)</label>
+            <div class="input-with-prefix">
+              <span class="prefix">₹</span>
+              <input type="number" id="txn-amount" class="calc-input" placeholder="Enter amount" min="0" />
+            </div>
+          </div>
+          <div class="calc-field">
+            <label class="input-label">Cashback Percentage (%)</label>
+            <div class="input-with-suffix">
+              <input type="number" id="cashback-pct" class="calc-input" placeholder="e.g. 10" min="0" max="100" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="input-label">Maximum Cashback Cap (₹)</label>
+            <div class="input-with-prefix">
+              <span class="prefix">₹</span>
+              <input type="number" id="cashback-cap" class="calc-input" placeholder="e.g. 100" min="0" />
+            </div>
+          </div>
+          <div class="calc-field">
+            <label class="input-label">Minimum Transaction Threshold (₹)</label>
+            <div class="input-with-prefix">
+              <span class="prefix">₹</span>
+              <input type="number" id="min-txn" class="calc-input" placeholder="e.g. 500" min="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-row">
+          <div class="calc-field full-width">
+            <label class="input-label">Cashback Type</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="cashback-type" value="percentage" checked /> Percentage Based
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="cashback-type" value="flat" /> Flat Amount
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="cashback-type" value="tiered" /> Tiered
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button class="calc-btn" id="calc-btn">Calculate My Cashback →</button>
+      </div>
+
+      <div class="calc-result" id="calc-result">
+        <div class="result-placeholder">
+          <div class="placeholder-icon">💰</div>
+          <p>Fill in the details to calculate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer Comparison Section -->
+  <section class="section" id="compare">
+    <div class="section-header">
+      <div class="section-tag">⚖️ Offer Comparison</div>
+      <h2 class="section-title">Which App Gives You the Best Deal?</h2>
+      <p class="section-desc">Compare cashback offers across all major payment apps for your specific transaction.</p>
+    </div>
+
+    <div class="compare-setup">
+      <div class="compare-input-row">
+        <div class="compare-field">
+          <label class="input-label">Your Transaction Amount</label>
+          <div class="input-with-prefix">
+            <span class="prefix">₹</span>
+            <input type="number" id="compare-amount" class="calc-input" placeholder="Enter amount" min="0" />
+          </div>
+        </div>
+        <div class="compare-field">
+          <label class="input-label">Merchant Category</label>
+          <select id="compare-category" class="styled-select">
+            <option value="food">Food & Dining</option>
+            <option value="travel">Travel & Hotels</option>
+            <option value="shopping">Shopping</option>
+            <option value="bills">Bill Payments</option>
+            <option value="groceries">Groceries</option>
+            <option value="fuel">Fuel</option>
+            <option value="entertainment">Entertainment</option>
+          </select>
+        </div>
+        <button class="compare-btn" id="compare-btn">Compare Offers →</button>
+      </div>
+    </div>
+
+    <div class="compare-table-wrap" id="compare-table-wrap">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Cashback Tracker -->
+  <section class="section section-alt" id="tracker">
+    <div class="section-header">
+      <div class="section-tag">📅 Cashback Tracker</div>
+      <h2 class="section-title">Track When Your Cashback Arrives</h2>
+      <p class="section-desc">Add transactions and we'll tell you exactly when to expect your cashback.</p>
+    </div>
+
+    <div class="tracker-container">
+      <div class="tracker-add">
+        <h3 class="tracker-add-title">Add a Transaction</h3>
+        <div class="tracker-form">
+          <input type="text" id="tracker-merchant" class="calc-input" placeholder="Merchant name (e.g. Swiggy)" />
+          <div class="input-with-prefix">
+            <span class="prefix">₹</span>
+            <input type="number" id="tracker-amount" class="calc-input" placeholder="Amount paid" />
+          </div>
+          <div class="input-with-prefix">
+            <span class="prefix">₹</span>
+            <input type="number" id="tracker-cashback" class="calc-input" placeholder="Expected cashback" />
+          </div>
+          <select id="tracker-days" class="styled-select">
+            <option value="7">7 Days</option>
+            <option value="15">15 Days</option>
+            <option value="30" selected>30 Days</option>
+            <option value="45">45 Days</option>
+            <option value="60">60 Days</option>
+          </select>
+          <button class="tracker-add-btn" id="tracker-add-btn">+ Add</button>
+        </div>
+      </div>
+
+      <div class="tracker-list" id="tracker-list">
+        <div class="tracker-empty">
+          <div class="empty-icon">📋</div>
+          <p>No transactions tracked yet.<br/>Add one above to get started.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tracker-summary" id="tracker-summary" style="display:none;">
+      <div class="summary-card">
+        <div class="summary-label">Total Cashback Pending</div>
+        <div class="summary-value" id="total-pending">₹0</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Expected This Month</div>
+        <div class="summary-value" id="total-this-month">₹0</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Total Transactions</div>
+        <div class="summary-value" id="total-txns">0</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hidden Traps Education Section -->
+  <section class="section traps-section">
+    <div class="section-header">
+      <div class="section-tag">🚨 Common Cashback Traps</div>
+      <h2 class="section-title">Know the Tricks Before They Get You</h2>
+    </div>
+
+    <div class="traps-grid">
+      <div class="trap-card">
+        <div class="trap-icon">🪤</div>
+        <h3>"Up to" Illusion</h3>
+        <p>The max cashback is almost never what you get. "Up to ₹100" could mean ₹5 on a ₹50 order.</p>
+        <div class="trap-example">
+          <div class="trap-bad">❌ "10% cashback up to ₹100"</div>
+          <div class="trap-good">✅ On ₹500 txn = ₹50 actual (not ₹100)</div>
+        </div>
+      </div>
+      <div class="trap-card">
+        <div class="trap-icon">🎯</div>
+        <h3>First User Trap</h3>
+        <p>Most "special" offers are only for new or first-time users. Existing customers get nothing.</p>
+        <div class="trap-example">
+          <div class="trap-bad">❌ "New user exclusive offer"</div>
+          <div class="trap-good">✅ Check if you've used the app before</div>
+        </div>
+      </div>
+      <div class="trap-card">
+        <div class="trap-icon">🏦</div>
+        <h3>Card-Specific Lock</h3>
+        <p>Offers tied to specific banks or card types exclude most users who pay via UPI or other cards.</p>
+        <div class="trap-example">
+          <div class="trap-bad">❌ "Valid on HDFC Credit Card only"</div>
+          <div class="trap-good">✅ UPI / debit card users: not eligible</div>
+        </div>
+      </div>
+      <div class="trap-card">
+        <div class="trap-icon">⏰</div>
+        <h3>Delayed Credit</h3>
+        <p>Cashback promised "within 30 working days" means 6+ weeks. Many users forget and never claim.</p>
+        <div class="trap-example">
+          <div class="trap-bad">❌ "30 working days processing"</div>
+          <div class="trap-good">✅ Set a reminder — we do it for you</div>
+        </div>
+      </div>
+      <div class="trap-card">
+        <div class="trap-icon">🏪</div>
+        <h3>Merchant Restriction</h3>
+        <p>"Select merchants" often means just 2-3 out of hundreds. The offer doesn't apply where you shop.</p>
+        <div class="trap-example">
+          <div class="trap-bad">❌ "At select partner merchants"</div>
+          <div class="trap-good">✅ Always verify your merchant is listed</div>
+        </div>
+      </div>
+      <div class="trap-card">
+        <div class="trap-icon">🔢</div>
+        <h3>Minimum Threshold Trap</h3>
+        <p>Minimum transaction amounts are set just above what most users spend, disqualifying the majority.</p>
+        <div class="trap-example">
+          <div class="trap-bad">❌ "On transactions above ₹999"</div>
+          <div class="trap-good">✅ Check your average spend first</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+    <div class="cta-content">
+      <h2>Never Be Fooled by Cashback Offers Again</h2>
+      <p>CashClarity gives you the transparency that payment apps won't. Always know your real reward before you pay.</p>
+      <div class="cta-actions">
+        <button class="cta-primary" onclick="document.getElementById('decoder').scrollIntoView({behavior:'smooth'})">
+          🔍 Start Decoding Offers
+        </button>
+        <button class="cta-secondary" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">
+          🧮 Calculate Cashback
+        </button>
+      </div>
+      <div class="cta-stats">
+        <span>✅ 100% Free</span>
+        <span>⚡ Instant Results</span>
+        <span>🔒 No Data Stored</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <div class="brand-icon">₹</div>
+      <span class="brand-name">CashClarity</span>
+    </div>
+    <p class="footer-tagline">Transparency in every rupee.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+    <p class="footer-copy">© 2025 CashClarity. Built to fight predatory cashback practices.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
